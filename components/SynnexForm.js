@@ -17,27 +17,38 @@ export const SynnexForm = () => {
         )
     };
 
-    const inputClass = 'w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent transition duration-200'
-    const labelClass = 'block text-sm font-semibold text-gray-700 mb-2'
-    const errorClass = 'text-red-500 text-xs mt-1 block'
-    const sectionClass = 'mb-8'
-    const sectionTitleClass = 'text-lg font-bold text-gray-800 mb-4 pb-2 border-b-2 border-gray-300'
+    const inputClass = 'w-full px-5 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white hover:border-gray-400'
+    const labelClass = 'block text-sm font-bold text-gray-800 mb-3 uppercase tracking-wide'
+    const errorClass = 'text-red-600 text-xs mt-2 block font-medium'
+    const sectionClass = 'mb-10 p-6 bg-gradient-to-r from-gray-50 to-white rounded-xl border border-gray-100'
+    const sectionTitleClass = 'text-xl font-bold text-gray-900 mb-6 pb-3 border-b-2 border-blue-500 flex items-center gap-2'
 
     return (
-        <main className='min-h-screen bg-white py-12 px-4 sm:px-6 lg:px-8'>
-            <div className='max-w-4xl mx-auto'>
+        <main className='min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 py-12 px-4 sm:px-6 lg:px-8'>
+            <div className='max-w-5xl mx-auto'>
+                {/* Header with Template Badge */}
                 <div className='text-center mb-12'>
-                    <h1 className='text-4xl font-bold text-gray-900 mb-2'>Synnex Invoice Generator</h1>
-                    <p className='text-gray-600'>Fill in the details below to generate your invoice</p>
+                    <div className='inline-block mb-4'>
+                        <span className='px-6 py-2 bg-blue-600 text-white font-bold rounded-full text-sm uppercase tracking-wide shadow-lg'>
+                            Synnex
+                        </span>
+                    </div>
+                    <h1 className='text-5xl font-extrabold text-gray-900 mb-3 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent'>
+                        Invoice Generator
+                    </h1>
+                    <p className='text-gray-600 text-lg'>Fill in the details below to generate your invoice</p>
                 </div>
 
                 <form 
                     onSubmit={handleSubmit(onSubmit)} 
-                    className='bg-white border border-gray-200 rounded-xl shadow-md p-8 space-y-8'
+                    className='bg-white border-2 border-gray-200 rounded-2xl shadow-xl p-10 space-y-10 hover:shadow-2xl transition-shadow'
                 >
                     {/* Invoice Details Section */}
                     <div className={sectionClass}>
-                        <h2 className={sectionTitleClass}>Invoice Details</h2>
+                        <h2 className={sectionTitleClass}>
+                            <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            Invoice Details
+                        </h2>
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-6'>
                             <div>
                                 <label htmlFor="invoiceNumber" className={labelClass}>Invoice Number *</label>
@@ -103,7 +114,10 @@ export const SynnexForm = () => {
 
                     {/* Amount & Quantity Section */}
                     <div className={sectionClass}>
-                        <h2 className={sectionTitleClass}>Order Details</h2>
+                        <h2 className={sectionTitleClass}>
+                            <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            Order Details
+                        </h2>
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-6'>
                             <div>
                                 <label htmlFor="amount" className={labelClass}>Amount *</label>
@@ -130,7 +144,10 @@ export const SynnexForm = () => {
 
                     {/* Bill To Section */}
                     <div className={sectionClass}>
-                        <h2 className={sectionTitleClass}>Bill To</h2>
+                        <h2 className={sectionTitleClass}>
+                            <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            Bill To
+                        </h2>
                         <div className='space-y-4'>
                             <div>
                                 <label htmlFor='name' className={labelClass}>Company Name *</label>
@@ -166,7 +183,10 @@ export const SynnexForm = () => {
 
                     {/* Ship To Section */}
                     <div className={sectionClass}>
-                        <h2 className={sectionTitleClass}>Ship To</h2>
+                        <h2 className={sectionTitleClass}>
+                            <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            Ship To
+                        </h2>
                         <div className='space-y-4'>
                             <div>
                                 <label htmlFor='companyName' className={labelClass}>Company Name *</label>
@@ -223,10 +243,10 @@ export const SynnexForm = () => {
                     </div>
 
                     {/* Submit Button */}
-                    <div className='flex justify-center pt-6'>
+                    <div className='flex justify-center pt-8'>
                         <button 
                             type="submit" 
-                            className='px-8 py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition duration-200 shadow-md'
+                            className='px-12 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-full hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 text-lg uppercase tracking-wide'
                         >
                             Generate Invoice
                         </button>
