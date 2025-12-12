@@ -9,7 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "16.0.6",
+    "next": "15.0.5",
     "pdf-lib": "^1.17.1",
     "pdf2json": "^4.0.0",
     "pdfjs-dist": "^5.4.449",
